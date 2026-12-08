@@ -1,0 +1,222 @@
+{
+ "week": 13,
+ "note": "Odds in percent from 10,000 simulated seasons. 'before' replays this week with the same rosters; small swings are noise.",
+ "teams": {
+  "Love on MyBallz": {
+   "before": {
+    "rank": 2,
+    "record": "9-3",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 100,
+    "bye": 78,
+    "title": 17
+   },
+   "after": {
+    "rank": 2,
+    "record": "10-3",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 100,
+    "bye": 77,
+    "title": 17
+   }
+  },
+  "C-Money": {
+   "before": {
+    "rank": 3,
+    "record": "8-4",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 100,
+    "bye": 25,
+    "title": 16
+   },
+   "after": {
+    "rank": 3,
+    "record": "9-4",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 100,
+    "bye": 23,
+    "title": 16
+   }
+  },
+  "The Donner Party": {
+   "before": {
+    "rank": 9,
+    "record": "5-7",
+    "gamesBackOfLastPlayoffSpot": 1.0,
+    "playoffs": 2,
+    "bye": 0,
+    "title": 0
+   },
+   "after": {
+    "rank": 9,
+    "record": "6-7",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 5,
+    "bye": 0,
+    "title": 0
+   }
+  },
+  "Upper Deckers": {
+   "before": {
+    "rank": 12,
+    "record": "3-9",
+    "gamesBackOfLastPlayoffSpot": 3.0,
+    "playoffs": 0,
+    "bye": 0,
+    "title": 0
+   },
+   "after": {
+    "rank": 12,
+    "record": "3-10",
+    "gamesBackOfLastPlayoffSpot": 3.0,
+    "playoffs": 0,
+    "bye": 0,
+    "title": 0
+   }
+  },
+  "hopethisHurts": {
+   "before": {
+    "rank": 7,
+    "record": "6-6",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 26,
+    "bye": 0,
+    "title": 1
+   },
+   "after": {
+    "rank": 8,
+    "record": "6-7",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 10,
+    "bye": 0,
+    "title": 0
+   }
+  },
+  "I Can’t Quit Tuten": {
+   "before": {
+    "rank": 4,
+    "record": "7-5",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 98,
+    "bye": 1,
+    "title": 15
+   },
+   "after": {
+    "rank": 4,
+    "record": "7-6",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 96,
+    "bye": 0,
+    "title": 14
+   }
+  },
+  "LibertyBiberty": {
+   "before": {
+    "rank": 1,
+    "record": "9-3",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 100,
+    "bye": 95,
+    "title": 38
+   },
+   "after": {
+    "rank": 1,
+    "record": "10-3",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 100,
+    "bye": 100,
+    "title": 39
+   }
+  },
+  "Carson City Yinzers": {
+   "before": {
+    "rank": 10,
+    "record": "4-8",
+    "gamesBackOfLastPlayoffSpot": 2.0,
+    "playoffs": 0,
+    "bye": 0,
+    "title": 0
+   },
+   "after": {
+    "rank": 10,
+    "record": "5-8",
+    "gamesBackOfLastPlayoffSpot": 1.0,
+    "playoffs": 0,
+    "bye": 0,
+    "title": 0
+   }
+  },
+  "Diddys Oilers": {
+   "before": {
+    "rank": 6,
+    "record": "6-6",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 71,
+    "bye": 0,
+    "title": 5
+   },
+   "after": {
+    "rank": 7,
+    "record": "6-7",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 54,
+    "bye": 0,
+    "title": 4
+   }
+  },
+  "AnnexationOfPR": {
+   "before": {
+    "rank": 11,
+    "record": "3-9",
+    "gamesBackOfLastPlayoffSpot": 3.0,
+    "playoffs": 0,
+    "bye": 0,
+    "title": 0
+   },
+   "after": {
+    "rank": 11,
+    "record": "3-10",
+    "gamesBackOfLastPlayoffSpot": 3.0,
+    "playoffs": 0,
+    "bye": 0,
+    "title": 0
+   }
+  },
+  "ADUBB818": {
+   "before": {
+    "rank": 8,
+    "record": "5-7",
+    "gamesBackOfLastPlayoffSpot": 1.0,
+    "playoffs": 22,
+    "bye": 0,
+    "title": 2
+   },
+   "after": {
+    "rank": 6,
+    "record": "6-7",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 56,
+    "bye": 0,
+    "title": 5
+   }
+  },
+  "KittleMehThis": {
+   "before": {
+    "rank": 5,
+    "record": "7-5",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 81,
+    "bye": 0,
+    "title": 4
+   },
+   "after": {
+    "rank": 5,
+    "record": "7-6",
+    "gamesBackOfLastPlayoffSpot": 0.0,
+    "playoffs": 78,
+    "bye": 0,
+    "title": 4
+   }
+  }
+ }
+}
