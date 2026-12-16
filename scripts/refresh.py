@@ -33,7 +33,7 @@
 """
 import argparse, json, os, sys, urllib.request
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 LEAGUE = os.environ.get("OGSN_LEAGUE", "1354220860705107969")
@@ -765,7 +765,7 @@ def build(week, old):
 
     fresh = {
         "fees": transaction_fees(fee_raw, teams, plab, datetime.now(ZoneInfo("America/Chicago")).date().isoformat(),
-                                 league["settings"].get("waiver_budget")),
+                                 state["season"], league["settings"].get("waiver_budget")),
         "league": {"name": league["name"], "season": state["season"], "week": week,
                    "playoffWeek": league["settings"].get("playoff_week_start", 15),
                    "updated": datetime.now(ZoneInfo("America/Chicago")).date().isoformat()},
@@ -804,17 +804,28 @@ def build(week, old):
 FEE_TRADE, FEE_MIN, FEE_CAP = 5, 2, 100  # commissioner's rules: $5 a trade, $2 minimum an add, $100 cap per team per season
 
 
-def transaction_fees(raw, teams, plab, today, budget=None):
-    """The Transaction Fee page: every completed move this league year and what each team owes the pot.
+def fee_week(season, ts):
+    """NFL week a move belongs to, Tuesday to Monday, Central time. Week 1 starts the Tuesday after Labor Day.
+    Anything earlier is offseason (0 or less). Wednesday-morning waivers belong to the week they are for."""
+    sept1 = datetime(int(season), 9, 1).date()
+    start = sept1 + timedelta(days=(7 - sept1.weekday()) % 7 + 1)
+    return (datetime.fromtimestamp(ts / 1000, ZoneInfo("America/Chicago")).date() - start).days // 7 + 1
+
+
+def transaction_fees(raw, teams, plab, today, season, budget=None):
+    """The Transaction Fee page: every completed move from Week 1 on and what each team owes the pot.
     Each team in a trade pays FEE_TRADE. Each player added costs the winning FAAB bid, never less than FEE_MIN
     (free agents have no bid, so they cost FEE_MIN). Drops are free. Moves the commissioner made by hand are listed at $0.
-    A team's total stops at FEE_CAP. Returns {rules, asOf, teams: {id: {trades, adds, faab, raw, owed, log (newest first)}}}."""
+    A team's total stops at FEE_CAP. Returns {rules, asOf, teams: {id: {trades, adds, faab, raw, owed, log (oldest first)}}}."""
     out = {rid: {"trades": 0, "adds": 0, "faab": 0, "raw": 0, "owed": 0, "log": []} for rid in teams}
     seen = set()
     for x in raw:
         if x.get("status") != "complete" or x["transaction_id"] in seen:
             continue
         seen.add(x["transaction_id"])
+        wk = fee_week(season, x["status_updated"])
+        if wk < 1:
+            continue
         adds, drops, kind = x.get("adds") or {}, x.get("drops") or {}, x["type"]
         bid = (x.get("settings") or {}).get("waiver_bid") if kind == "waiver" else None
         for rid in sorted(set(x.get("roster_ids") or []) | set(adds.values()) | set(drops.values())):
@@ -822,7 +833,7 @@ def transaction_fees(raw, teams, plab, today, budget=None):
             if t is None:
                 continue
             got, lost = [plab(p) for p, o in adds.items() if o == rid], [plab(p) for p, o in drops.items() if o == rid]
-            item = {"ts": x["status_updated"], "type": kind, "in": got, "out": lost, "fee": 0}
+            item = {"ts": x["status_updated"], "week": wk, "type": kind, "in": got, "out": lost, "fee": 0}
             if kind == "trade":
                 for dp in x.get("draft_picks") or []:
                     lab = f"{dp['season']} Rd {dp['round']} ({teams[str(dp['roster_id'])]['name']})"
@@ -848,7 +859,7 @@ def transaction_fees(raw, teams, plab, today, budget=None):
             t["log"].append(item)
     for t in out.values():
         t["owed"] = min(FEE_CAP, t["raw"])
-        t["log"].sort(key=lambda i: -i["ts"])
+        t["log"].sort(key=lambda i: i["ts"])
     return {"rules": {"trade": FEE_TRADE, "min": FEE_MIN, "cap": FEE_CAP}, "budget": budget, "asOf": today, "teams": out}
 
 
