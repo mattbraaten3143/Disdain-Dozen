@@ -567,7 +567,7 @@ button.tlink,.board button.tn,.score button.tm{background:none;border:0;padding:
 .feelog li{display:grid;grid-template-columns:6.2rem minmax(0,1fr) auto;gap:.75rem;padding:.5rem 0;border-top:1px solid var(--rule,var(--muted))}
 .feelog small{display:block;color:var(--muted);font-size:.72rem}
 .feelog .fw>*{display:block;overflow-wrap:anywhere}.feelog .ff{text-align:right}
-@media (max-width:480px){.feelog li{grid-template-columns:5.2rem minmax(0,1fr) auto;gap:.5rem}}
+@media (max-width:600px){.feetab{table-layout:fixed}.feetab th{white-space:normal;letter-spacing:.04em}.feetab th:first-child{width:43%}.feetab td.tm,.feetab td.tm button{white-space:normal;overflow-wrap:anywhere}.feelog li{grid-template-columns:4.6rem minmax(0,1fr) auto;gap:.5rem}}
 button.tlink:hover,.board button.tn:hover,.score button.tm:hover{color:var(--flag);text-decoration-color:var(--flag)}
 .board button.tn,.score button.tm{text-decoration:none}
 .rgrp{margin-top:.2rem}
@@ -1946,12 +1946,12 @@ else if(RL&&RL.buyIn){
 /* ---------- TRANSACTION FEE: what each team owes the pot (computed in refresh.py transaction_fees) ---------- */
 if(D.fees){
   const F=D.fees,R=F.rules,ids=Object.keys(F.teams).sort((a,b)=>F.teams[b].owed-F.teams[a].owed||F.teams[b].raw-F.teams[a].raw||tn(a).localeCompare(tn(b)));
-  const sum=k=>ids.reduce((t,i)=>t+F.teams[i][k],0), when=ts=>new Date(ts).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"America/Chicago"});
+  const sum=k=>ids.reduce((t,i)=>t+F.teams[i][k],0), when=ts=>new Date(ts).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"America/Chicago"});
   const kind={trade:"Trade",waiver:"Waiver",free_agent:"Free agent",commissioner:"Commissioner"}, list=a=>a.map(esc).join(", ");
   const line=x=>{
     const what=x.type==="trade"?`<b>With ${x.with.map(i=>esc(tn(i))).join(" and ")}</b><span>Got ${list(x.in)||"nothing"}</span><span>Sent ${list(x.out)||"nothing"}</span>`
       :`${x.in.length?`<b>Added ${list(x.in)}</b>`:""}${x.out.length?`<span>Dropped ${list(x.out)}</span>`:""}`;
-    return `<li><span class="fd">${when(x.ts)}<small>${kind[x.type]||esc(x.type)}</small></span><span class="fw">${what}</span><span class="ff">$${x.fee}${x.faab!=null?`<small>$${x.faab} FAAB</small>`:""}</span></li>`};
+    return `<li><span class="fd">${when(x.ts)}<small>${x.type!=="trade"&&!x.in.length?"Drop":kind[x.type]||esc(x.type)}</small></span><span class="fw">${what}</span><span class="ff">$${x.fee}${x.faab!=null?`<small>$${x.faab} FAAB</small>`:""}</span></li>`};
   const detail=i=>{const t=F.teams[i];
     return `<p class="fsum">${t.trades} trade${t.trades===1?"":"s"} at $${R.trade}, ${t.adds} add${t.adds===1?"":"s"}, $${t.faab} of FAAB spent. ${t.raw>R.cap?`That comes to $${t.raw}, capped at $${R.cap}.`:`Total $${t.raw}.`}</p>${t.log.length?`<ul class="feelog">${t.log.map(line).join("")}</ul>`:"<p>No transactions this league year.</p>"}`};
   phead("ph-fee","wire",`${D.league.season} league year`,"Transaction <span>Fee</span>",`Every trade and pickup thickens the pot. $${sum("owed").toLocaleString()} in fees so far.`);
