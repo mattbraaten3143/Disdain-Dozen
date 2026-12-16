@@ -761,7 +761,11 @@ def build(week, old):
         print(f"projections unavailable: {e}", file=sys.stderr)
         proj = old.get("proj")
 
+    fee_raw = [x for w in range(1, 19) for x in get(f"{L}/transactions/{w}") or []]  # Sleeper files offseason moves under week 1
+
     fresh = {
+        "fees": transaction_fees(fee_raw, teams, plab, datetime.now(ZoneInfo("America/Chicago")).date().isoformat(),
+                                 league["settings"].get("waiver_budget")),
         "league": {"name": league["name"], "season": state["season"], "week": week,
                    "playoffWeek": league["settings"].get("playoff_week_start", 15),
                    "updated": datetime.now(ZoneInfo("America/Chicago")).date().isoformat()},
@@ -795,6 +799,57 @@ def build(week, old):
                                   if any(pid in (r.get("players") or []) for r in rosters)}} if idp_model_ else None),
     }
     return fresh
+
+
+FEE_TRADE, FEE_MIN, FEE_CAP = 5, 2, 100  # commissioner's rules: $5 a trade, $2 minimum an add, $100 cap per team per season
+
+
+def transaction_fees(raw, teams, plab, today, budget=None):
+    """The Transaction Fee page: every completed move this league year and what each team owes the pot.
+    Each team in a trade pays FEE_TRADE. Each player added costs the winning FAAB bid, never less than FEE_MIN
+    (free agents have no bid, so they cost FEE_MIN). Drops are free. Moves the commissioner made by hand are listed at $0.
+    A team's total stops at FEE_CAP. Returns {rules, asOf, teams: {id: {trades, adds, faab, raw, owed, log (newest first)}}}."""
+    out = {rid: {"trades": 0, "adds": 0, "faab": 0, "raw": 0, "owed": 0, "log": []} for rid in teams}
+    seen = set()
+    for x in raw:
+        if x.get("status") != "complete" or x["transaction_id"] in seen:
+            continue
+        seen.add(x["transaction_id"])
+        adds, drops, kind = x.get("adds") or {}, x.get("drops") or {}, x["type"]
+        bid = (x.get("settings") or {}).get("waiver_bid") if kind == "waiver" else None
+        for rid in sorted(set(x.get("roster_ids") or []) | set(adds.values()) | set(drops.values())):
+            t = out.get(str(rid))
+            if t is None:
+                continue
+            got, lost = [plab(p) for p, o in adds.items() if o == rid], [plab(p) for p, o in drops.items() if o == rid]
+            item = {"ts": x["status_updated"], "type": kind, "in": got, "out": lost, "fee": 0}
+            if kind == "trade":
+                for dp in x.get("draft_picks") or []:
+                    lab = f"{dp['season']} Rd {dp['round']} ({teams[str(dp['roster_id'])]['name']})"
+                    if dp["owner_id"] == rid:
+                        got.append(lab)
+                    if dp.get("previous_owner_id") == rid:
+                        lost.append(lab)
+                for b in x.get("waiver_budget") or []:
+                    if b.get("receiver") == rid:
+                        got.append(f"${b['amount']} FAAB")
+                    if b.get("sender") == rid:
+                        lost.append(f"${b['amount']} FAAB")
+                item["with"] = [o for o in x["roster_ids"] if o != rid]
+                item["fee"] = FEE_TRADE
+                t["trades"] += 1
+            elif kind != "commissioner" and got:
+                if bid is not None:
+                    item["faab"] = bid
+                    t["faab"] += bid
+                item["fee"] = max(FEE_MIN, bid or 0) + FEE_MIN * (len(got) - 1)  # Sleeper moves add one player at a time
+                t["adds"] += len(got)
+            t["raw"] += item["fee"]
+            t["log"].append(item)
+    for t in out.values():
+        t["owed"] = min(FEE_CAP, t["raw"])
+        t["log"].sort(key=lambda i: -i["ts"])
+    return {"rules": {"trade": FEE_TRADE, "min": FEE_MIN, "cap": FEE_CAP}, "budget": budget, "asOf": today, "teams": out}
 
 
 def diff(old, fresh):

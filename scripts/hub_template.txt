@@ -557,6 +557,17 @@ footer{border-top:3px double var(--flag)}
 /* Team links and the roster in team profiles */
 td.tm button.tlink,td.pl button.tlink{display:inline;max-width:none;overflow:visible;white-space:inherit;vertical-align:baseline}
 button.tlink,.board button.tn,.score button.tm{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--flag) 55%,transparent);text-decoration-thickness:1px;text-underline-offset:.16em}
+.feetab th:not(.tm),.feetab td:not(.tm):not([colspan]){text-align:right}
+.feebtn::after{content:" +";color:var(--muted)}.feebtn[aria-expanded="true"]::after{content:" \2212"}
+.fcap{display:block;font-size:.62rem;color:var(--muted)}
+.feetot td{border-top:2px solid var(--ink)}
+.feedet>td{text-align:left;white-space:normal;padding:.6rem .8rem 1rem;font-family:var(--ui)}
+.fsum{font-size:.85rem;margin-bottom:.4rem}
+.feelog{list-style:none;margin:0;padding:0;font-size:.85rem}
+.feelog li{display:grid;grid-template-columns:6.2rem minmax(0,1fr) auto;gap:.75rem;padding:.5rem 0;border-top:1px solid var(--rule,var(--muted))}
+.feelog small{display:block;color:var(--muted);font-size:.72rem}
+.feelog .fw>*{display:block;overflow-wrap:anywhere}.feelog .ff{text-align:right}
+@media (max-width:480px){.feelog li{grid-template-columns:5.2rem minmax(0,1fr) auto;gap:.5rem}}
 button.tlink:hover,.board button.tn:hover,.score button.tm:hover{color:var(--flag);text-decoration-color:var(--flag)}
 .board button.tn,.score button.tm{text-decoration:none}
 .rgrp{margin-top:.2rem}
@@ -759,7 +770,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;text-transform:uppercase;
   <div class="shell">
     <a class="logo" href="#home" aria-label="Disdained Dozen Sports Network, home"><b>DD</b><span>The Disdained Dozen<small>Sports Network · Twelve teams, zero respect</small></span></a>
     <nav aria-label="Pages" id="nav">
-      <a class="nt" href="#home">Home</a><a class="nt" href="#live">Live</a><a class="nt" href="#hub">My Team</a><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="nm-news">News<i class="car" aria-hidden="true"></i></button><div class="ddm" id="nm-news" hidden><a href="#news">Latest news<small>Trades, big pickups and storylines</small></a><a href="#trades">Trade analysis<small>Every trade, who won and why</small></a><a href="#wire">Transactions<small>The full wire: trades, waivers, free agents</small></a><a href="#recaps">Recaps<small>The Season in Review and every weekly recap</small></a></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="nm-ranks">Ranks<i class="car" aria-hidden="true"></i></button><div class="ddm" id="nm-ranks" hidden><a href="#standings">Standings<small>Records, points and Max PF</small></a><a href="#rankings">Power rankings<small>Teams by trade value and contender value</small></a><a href="#ranks">Player ranks<small>Every rostered player and pick, in tiers</small></a><a href="#capital">Draft capital<small>Who owns which picks, and their value</small></a></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="nm-tools"><span class="lg">Dynasty </span>Tools<i class="car" aria-hidden="true"></i></button><div class="ddm" id="nm-tools" hidden><a href="#calc">Trade calculator<small>Build a deal and see how it fits each team</small></a><a href="#finder">Trade finder<small>Deals that fit both rosters</small></a><a href="#playoffs">Playoff odds<small>10,000 simulations of the rest of the season</small></a><a href="#draftproj">Draft projection<small>Where each 2027 first is likely to land</small></a><a href="#mydials">Your value settings<small>Adjust the values to your own view</small></a></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="nm-about">About<span class="lg"> This Site</span><i class="car" aria-hidden="true"></i></button><div class="ddm" id="nm-about" hidden><a href="#values">How this site works<small>Where every number comes from, and what AI writes</small></a><a href="#rules">League rules<small>Buy-in, transaction fees and draft order</small></a></div></div>
+      <a class="nt" href="#home">Home</a><a class="nt" href="#live">Live</a><a class="nt" href="#hub">My Team</a><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="nm-news">News<i class="car" aria-hidden="true"></i></button><div class="ddm" id="nm-news" hidden><a href="#news">Latest news<small>Trades, big pickups and storylines</small></a><a href="#trades">Trade analysis<small>Every trade, who won and why</small></a><a href="#wire">Transactions<small>The full wire: trades, waivers, free agents</small></a><a href="#fee">Transaction fee<small>What each team owes the pot, move by move</small></a><a href="#recaps">Recaps<small>The Season in Review and every weekly recap</small></a></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="nm-ranks">Ranks<i class="car" aria-hidden="true"></i></button><div class="ddm" id="nm-ranks" hidden><a href="#standings">Standings<small>Records, points and Max PF</small></a><a href="#rankings">Power rankings<small>Teams by trade value and contender value</small></a><a href="#ranks">Player ranks<small>Every rostered player and pick, in tiers</small></a><a href="#capital">Draft capital<small>Who owns which picks, and their value</small></a></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="nm-tools"><span class="lg">Dynasty </span>Tools<i class="car" aria-hidden="true"></i></button><div class="ddm" id="nm-tools" hidden><a href="#calc">Trade calculator<small>Build a deal and see how it fits each team</small></a><a href="#finder">Trade finder<small>Deals that fit both rosters</small></a><a href="#playoffs">Playoff odds<small>10,000 simulations of the rest of the season</small></a><a href="#draftproj">Draft projection<small>Where each 2027 first is likely to land</small></a><a href="#mydials">Your value settings<small>Adjust the values to your own view</small></a></div></div><div class="ng"><button type="button" class="nt" aria-expanded="false" aria-controls="nm-about">About<span class="lg"> This Site</span><i class="car" aria-hidden="true"></i></button><div class="ddm" id="nm-about" hidden><a href="#values">How this site works<small>Where every number comes from, and what AI writes</small></a><a href="#rules">League rules<small>Buy-in, transaction fees and draft order</small></a></div></div>
     </nav>
     <a class="vbadge" id="vbadge" href="#values" hidden>Custom values</a>
     <div class="status" id="status"></div>
@@ -898,6 +909,16 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:400;text-transform:uppercase;
       </div>
       <ul class="wire box" id="wirelist"></ul>
       <p class="foot" style="padding:0">Value is the <a href="#values">DDSN value</a> (built on <a href="https://fantasycalc.com" target="_blank" rel="noopener">FantasyCalc</a>) of every player and pick that changed hands.</p>
+    </section>
+  </div>
+
+  <!-- TRANSACTION FEE -->
+  <div data-view="fee" hidden>
+    <header class="phead" id="ph-fee"></header>
+    <section class="band">
+      <div class="bandhead"><h2>What every team owes</h2><span class="eyebrow" id="feeasof"></span></div>
+      <div class="box"><div class="tablewrap"><table class="feetab"><thead><tr><th class="tm">Team</th><th>Trades</th><th>Waiver adds</th><th>Total owed</th></tr></thead><tbody id="feebody"></tbody></table></div></div>
+      <p class="foot" style="padding:0" id="feenote"></p>
     </section>
   </div>
 
@@ -1910,7 +1931,7 @@ else if(RL&&RL.buyIn){
     <section class="rsec"><h2>The money</h2>
       <dl class="rdl"><div><dt>Buy-in</dt><dd>$${RL.buyIn} per team, per season</dd></div>
       ${RL.fees.map(f=>`<div><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join("")}</dl>
-      <p class="foot" style="padding:0">Fee rules are in the commissioner's words. Payouts have not been posted to the site.</p></section>
+      <p class="foot" style="padding:0">Fee rules are in the commissioner's words. Payouts have not been posted to the site. Each team's running total is on <a href="#fee">Transaction Fee</a>.</p></section>
     <section class="rsec"><h2>The rookie draft</h2><p>${esc(RL.draftOrder)}</p>
       <div class="box"><div class="tablewrap"><table class="rtable"><thead><tr><th>Pick</th><th class="tm">Who gets it</th></tr></thead><tbody>${[...non,...po].map(([a,b])=>`<tr><td>${a}</td><td class="tm">${esc(b)}</td></tr>`).join("")}</tbody></table></div></div>
       <p class="foot" style="padding:0">${esc(RL.tiebreakNote)} Projected slots for every team's 2027 first are on <a href="#draftproj">Draft Projection</a> and <a href="#capital">Draft Capital</a>.</p></section>
@@ -1921,6 +1942,28 @@ else if(RL&&RL.buyIn){
       <div><dt>Everything else</dt><dd>${esc(RL.other)}</dd></div></dl></section>`;
 }
 
+
+/* ---------- TRANSACTION FEE: what each team owes the pot (computed in refresh.py transaction_fees) ---------- */
+if(D.fees){
+  const F=D.fees,R=F.rules,ids=Object.keys(F.teams).sort((a,b)=>F.teams[b].owed-F.teams[a].owed||F.teams[b].raw-F.teams[a].raw||tn(a).localeCompare(tn(b)));
+  const sum=k=>ids.reduce((t,i)=>t+F.teams[i][k],0), when=ts=>new Date(ts).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"America/Chicago"});
+  const kind={trade:"Trade",waiver:"Waiver",free_agent:"Free agent",commissioner:"Commissioner"}, list=a=>a.map(esc).join(", ");
+  const line=x=>{
+    const what=x.type==="trade"?`<b>With ${x.with.map(i=>esc(tn(i))).join(" and ")}</b><span>Got ${list(x.in)||"nothing"}</span><span>Sent ${list(x.out)||"nothing"}</span>`
+      :`${x.in.length?`<b>Added ${list(x.in)}</b>`:""}${x.out.length?`<span>Dropped ${list(x.out)}</span>`:""}`;
+    return `<li><span class="fd">${when(x.ts)}<small>${kind[x.type]||esc(x.type)}</small></span><span class="fw">${what}</span><span class="ff">$${x.fee}${x.faab!=null?`<small>$${x.faab} FAAB</small>`:""}</span></li>`};
+  const detail=i=>{const t=F.teams[i];
+    return `<p class="fsum">${t.trades} trade${t.trades===1?"":"s"} at $${R.trade}, ${t.adds} add${t.adds===1?"":"s"}, $${t.faab} of FAAB spent. ${t.raw>R.cap?`That comes to $${t.raw}, capped at $${R.cap}.`:`Total $${t.raw}.`}</p>${t.log.length?`<ul class="feelog">${t.log.map(line).join("")}</ul>`:"<p>No transactions this league year.</p>"}`};
+  phead("ph-fee","wire",`${D.league.season} league year`,"Transaction <span>Fee</span>",`Every trade and pickup thickens the pot. $${sum("owed").toLocaleString()} in fees so far.`);
+  $("feeasof").textContent=`Through ${day(F.asOf)}`;
+  $("feebody").innerHTML=ids.map(i=>{const t=F.teams[i];
+    return `<tr><td class="tm"><button type="button" class="tlink feebtn" data-fee="${i}" aria-expanded="false" aria-controls="feed-${i}">${esc(tn(i))}</button></td><td>${t.trades}</td><td>${t.adds}</td><td><b>$${t.owed}</b>${t.raw>=R.cap?`<small class="fcap">Cap</small>`:""}</td></tr><tr class="feedet" id="feed-${i}" hidden><td colspan="4"></td></tr>`}).join("")
+    +`<tr class="feetot"><td class="tm">League total</td><td>${sum("trades")}</td><td>${sum("adds")}</td><td><b>$${sum("owed").toLocaleString()}</b></td></tr>`;
+  $("feenote").textContent=`Tap a team for its full history. Each team in a trade pays $${R.trade}. An add costs the winning FAAB bid, with a $${R.min} minimum, and free agents cost $${R.min}. Drops and moves made by the commissioner are free. No team owes more than $${R.cap} for the season. Each trade counts once per team, so the league total counts it for both sides. Updated every morning.`;
+  $("feebody").addEventListener("click",e=>{const b=e.target.closest("[data-fee]");if(!b)return;
+    const r=$("feed-"+b.dataset.fee),open=r.hidden;if(open&&!r.dataset.done){r.firstElementChild.innerHTML=detail(b.dataset.fee);r.dataset.done=1}
+    r.hidden=!open;b.setAttribute("aria-expanded",open)});
+}
 
 /* ---------- MANAGER HUB: personalised by the team this browser picked ---------- */
 const HUBKEY="ddsn-team";
@@ -2267,7 +2310,7 @@ function closeMenus(except){document.querySelectorAll("#nav .ng").forEach(g=>{if
 document.querySelectorAll("#nav .ng>.nt").forEach(b=>b.addEventListener("click",()=>{const g=b.parentElement,m=g.querySelector(".ddm"),open=m.hidden;closeMenus(g);m.hidden=!open;b.setAttribute("aria-expanded",String(open));if(open)m.querySelector("a").focus({preventScroll:true})}));
 document.addEventListener("click",e=>{if(!e.target.closest("#nav .ng")||e.target.closest(".ddm a"))closeMenus()});
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const g=document.activeElement&&document.activeElement.closest("#nav .ng");closeMenus();if(g)g.querySelector(".nt").focus()});
-const TITLES={live:"Live",ranks:"Player Ranks",awards:"League Awards",values:"How This Site Works",hub:"My Team",calc:"Trade Calculator",playoffs:"Playoff Odds",rules:"League Rules",home:"Home",news:"News",standings:"Standings",rankings:"Power Rankings",trades:"Trade Analysis",wire:"Transactions",capital:"Draft Capital",recaps:"Recaps",recap:"Recap"};
+const TITLES={live:"Live",ranks:"Player Ranks",awards:"League Awards",values:"How This Site Works",hub:"My Team",calc:"Trade Calculator",playoffs:"Playoff Odds",rules:"League Rules",home:"Home",news:"News",standings:"Standings",rankings:"Power Rankings",trades:"Trade Analysis",wire:"Transactions",fee:"Transaction Fee",capital:"Draft Capital",recaps:"Recaps",recap:"Recap"};
 const views=[...document.querySelectorAll("[data-view]")];
 function route(){
   let h=decodeURIComponent(location.hash.slice(1))||"home", view=h, target=null, m;
